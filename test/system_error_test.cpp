@@ -15,6 +15,7 @@
 #include <boost/system/system_error.hpp>
 #include <boost/config/std/iostream.hpp>
 #include <boost/config/std/string.hpp>
+#include <boost/cstdint.hpp>
 
 #ifdef BOOST_WINDOWS_API
 #include <windows.h>

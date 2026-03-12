@@ -6,6 +6,7 @@
 #include <boost/system/generic_category.hpp>
 #include <boost/system/system_category.hpp>
 #include <boost/core/lightweight_test.hpp>
+#include <boost/assert/source_location.hpp>
 
 namespace sys = boost::system;
 

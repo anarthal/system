@@ -5,6 +5,7 @@
 #include <cerrno>
 #include <boost/system.hpp>
 #include <boost/core/lightweight_test.hpp>
+#include <boost/assert/source_location.hpp>
 
 int main()
 {

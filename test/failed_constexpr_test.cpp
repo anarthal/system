@@ -2,6 +2,7 @@
 // Copyright 2018 Peter Dimov.
 // Distributed under the Boost Software License, Version 1.0.
 
+#include <boost/system/detail/config.hpp>
 #include <boost/system/error_code.hpp>
 #include <boost/config/pragma_message.hpp>
 #include <boost/static_assert.hpp>

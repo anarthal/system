@@ -11,6 +11,7 @@
 
 #include <boost/config/warning_disable.hpp>
 
+#include <boost/system/api_config.hpp>
 #include <boost/system/error_code.hpp>
 #include <boost/core/lightweight_test.hpp>
 #include <boost/config/std/iostream.hpp>

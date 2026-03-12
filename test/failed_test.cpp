@@ -3,6 +3,7 @@
 // Distributed under the Boost Software License, Version 1.0.
 
 #include <boost/system/error_code.hpp>
+#include <boost/system/detail/config.hpp>
 #include <boost/core/lightweight_test.hpp>
 #include <boost/core/snprintf.hpp>
 #include <boost/config/std/cstdio.hpp>

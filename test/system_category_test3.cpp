@@ -2,6 +2,7 @@
 // Distributed under the Boost Software License, Version 1.0
 // http://www.boost.org/LICENSE_1_0.txt
 
+#include <cerrno>
 #include <boost/system/system_category.hpp>
 #include <boost/system/generic_category.hpp>
 #include <boost/system/error_condition.hpp>

@@ -5,6 +5,7 @@
 #include <cerrno>
 #include <boost/system.hpp>
 #include <boost/core/lightweight_test.hpp>
+#include <boost/assert/source_location.hpp>
 
 int main()
 {
@@ -34,7 +35,7 @@ int main()
         BOOST_TEST( ec.failed() );
 
         BOOST_TEST( ec.has_location() );
-        BOOST_TEST_EQ( ec.location().line(), 27 );
+        BOOST_TEST_EQ( ec.location().line(), 28 );
     }
 
     {
@@ -58,7 +59,7 @@ int main()
         BOOST_TEST( ec.failed() );
 
         BOOST_TEST( ec.has_location() );
-        BOOST_TEST_EQ( ec.location().line(), 51 );
+        BOOST_TEST_EQ( ec.location().line(), 52 );
     }
 
     {
@@ -82,7 +83,7 @@ int main()
         BOOST_TEST( ec.failed() );
 
         BOOST_TEST( ec.has_location() );
-        BOOST_TEST_EQ( ec.location().line(), 75 );
+        BOOST_TEST_EQ( ec.location().line(), 76 );
     }
 
     {
@@ -105,7 +106,7 @@ int main()
         BOOST_TEST( ec.failed() );
 
         BOOST_TEST( ec.has_location() );
-        BOOST_TEST_EQ( ec.location().line(), 98 );
+        BOOST_TEST_EQ( ec.location().line(), 99 );
     }
 
     return boost::report_errors();

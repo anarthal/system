@@ -14,6 +14,8 @@
 
 //  Motivation was a Boost posting by Christopher Kohlhoff on June 28, 2006.
 
+#include <boost/system/api_config.hpp>
+#include <boost/system/detail/config.hpp> // BOOST_SYSTEM_NOEXCEPT
 #include <boost/system/error_code.hpp>
 #include <boost/cerrno.hpp>
 #include <boost/config/std/string.hpp>
