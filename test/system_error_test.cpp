@@ -13,8 +13,8 @@
 
 #include <boost/detail/lightweight_test.hpp>
 #include <boost/system/system_error.hpp>
-#include <iostream>
-#include <string>
+#include <boost/config/std/iostream.hpp>
+#include <boost/config/std/string.hpp>
 
 #ifdef BOOST_WINDOWS_API
 #include <windows.h>

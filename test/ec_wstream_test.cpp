@@ -4,7 +4,7 @@
 
 #include <boost/system/error_code.hpp>
 #include <boost/core/lightweight_test.hpp>
-#include <sstream>
+#include <boost/config/std/sstream.hpp>
 
 namespace sys = boost::system;
 

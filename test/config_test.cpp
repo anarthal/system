@@ -8,7 +8,7 @@
 //  See library home page at http://www.boost.org/libs/system
 
 #include <boost/system/config.hpp>
-#include <iostream>
+#include <boost/config/std/iostream.hpp>
 
 using std::cout;
 using std::endl;

@@ -2,11 +2,11 @@
 // Copyright 2018 Peter Dimov.
 // Distributed under the Boost Software License, Version 1.0.
 
+#include <cerrno>
 #include <boost/system/error_code.hpp>
 #include <boost/core/lightweight_test.hpp>
 #include <boost/core/quick_exit.hpp>
 #include <boost/config.hpp>
-#include <cerrno>
 
 #if defined(BOOST_MSVC)
 # pragma warning(disable: 4722) // Z::~Z never returns

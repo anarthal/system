@@ -6,7 +6,7 @@
 #include <boost/core/lightweight_test.hpp>
 #include <boost/config/pragma_message.hpp>
 #include <boost/config.hpp>
-#include <ios>
+#include <boost/config/std/ios.hpp>
 
 #if defined(BOOST_LIBSTDCXX_VERSION) && BOOST_LIBSTDCXX_VERSION < 50000
 
@@ -15,7 +15,7 @@ int main() {}
 
 #else
 
-#include <system_error>
+#include <boost/config/std/system_error.hpp>
 
 int main()
 {

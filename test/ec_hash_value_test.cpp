@@ -7,7 +7,7 @@
 #include <boost/system/system_category.hpp>
 #include <boost/core/lightweight_test.hpp>
 #include <cerrno>
-#include <system_error>
+#include <boost/config/std/system_error.hpp>
 
 namespace sys = boost::system;
 

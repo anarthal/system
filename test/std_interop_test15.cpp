@@ -16,7 +16,7 @@ int main() {}
 
 #else
 
-#include <system_error>
+#include <boost/config/std/system_error.hpp>
 
 namespace sys = boost::system;
 

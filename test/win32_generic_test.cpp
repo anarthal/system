@@ -13,8 +13,8 @@ int main() {}
 
 #else
 
-#include <system_error>
-#include <iostream>
+#include <boost/config/std/system_error.hpp>
+#include <boost/config/std/iostream.hpp>
 
 int main()
 {

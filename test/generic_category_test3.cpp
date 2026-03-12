@@ -2,10 +2,10 @@
 // Distributed under the Boost Software License, Version 1.0
 // http://www.boost.org/LICENSE_1_0.txt
 
+#include <cerrno>
 #include <boost/system/generic_category.hpp>
 #include <boost/system/error_condition.hpp>
 #include <boost/core/lightweight_test.hpp>
-#include <cerrno>
 
 namespace sys = boost::system;
 

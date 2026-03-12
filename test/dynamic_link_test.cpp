@@ -19,7 +19,7 @@
 //--------------------------------------------------------------------------------------// 
 
 #include <boost/system/system_error.hpp>
-#include <iostream>
+#include <boost/config/std/iostream.hpp>
 
 void throw_test();
 

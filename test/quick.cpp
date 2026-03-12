@@ -4,9 +4,9 @@
 
 // See library home page at http://www.boost.org/libs/system
 
+#include <cerrno>
 #include <boost/system.hpp>
 #include <boost/core/lightweight_test.hpp>
-#include <cerrno>
 
 int main()
 {

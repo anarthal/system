@@ -7,7 +7,7 @@
 #include <boost/core/lightweight_test.hpp>
 #include <boost/config.hpp>
 #include <cerrno>
-#include <system_error>
+#include <boost/config/std/system_error.hpp>
 
 class my_category_impl: public std::error_category
 {

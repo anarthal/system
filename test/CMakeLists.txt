@@ -2,6 +2,11 @@
 # Distributed under the Boost Software License, Version 1.0.
 # See accompanying file LICENSE_1_0.txt or copy at http://www.boost.org/LICENSE_1_0.txt
 
+if(BOOST_USE_MODULES)
+  set(CMAKE_CXX_MODULE_STD ON)
+  set(CMAKE_CXX_SCAN_FOR_MODULES ON) # TODO: this shouldn't be needed
+endif()
+
 include(BoostTest OPTIONAL RESULT_VARIABLE HAVE_BOOST_TEST)
 
 if(NOT HAVE_BOOST_TEST)

@@ -11,8 +11,8 @@
 #include <boost/system/error_code.hpp>
 #include <boost/core/lightweight_test.hpp>
 #include <boost/core/snprintf.hpp>
-#include <cstring>
-#include <cstdio>
+#include <boost/config/std/cstring.hpp>
+#include <boost/config/std/cstdio.hpp>
 
 //
 

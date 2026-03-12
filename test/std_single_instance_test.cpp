@@ -29,7 +29,7 @@ int main() {}
 #else
 
 #include <boost/core/lightweight_test.hpp>
-#include <system_error>
+#include <boost/config/std/system_error.hpp>
 
 using namespace boost::system;
 

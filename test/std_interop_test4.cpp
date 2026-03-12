@@ -5,7 +5,7 @@
 #include <boost/system/error_code.hpp>
 #include <boost/core/lightweight_test.hpp>
 #include <cerrno>
-#include <system_error>
+#include <boost/config/std/system_error.hpp>
 
 void f( std::error_code& e1, std::error_code e2 )
 {

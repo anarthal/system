@@ -7,7 +7,7 @@
 #include <boost/system/generic_category.hpp>
 #include <boost/core/lightweight_test.hpp>
 #include <cerrno>
-#include <system_error>
+#include <boost/config/std/system_error.hpp>
 
 void f1( std::error_code ec, int value, std::error_category const& category )
 {

@@ -4,7 +4,7 @@
 
 #include <boost/system/result.hpp>
 #include <boost/core/lightweight_test.hpp>
-#include <vector>
+#include <boost/config/std/vector.hpp>
 
 using namespace boost::system;
 

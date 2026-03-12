@@ -11,7 +11,7 @@
 #endif
 
 #include <boost/system/error_code.hpp>
-#include <system_error>
+#include <boost/config/std/system_error.hpp>
 
 namespace lib2
 {

@@ -5,7 +5,7 @@
 #include <boost/system/result.hpp>
 #include <boost/core/lightweight_test.hpp>
 #include <boost/core/lightweight_test_trait.hpp>
-#include <string>
+#include <boost/config/std/string.hpp>
 #include <cerrno>
 
 using namespace boost::system;

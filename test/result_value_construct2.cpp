@@ -4,8 +4,8 @@
 
 #include <boost/system/result.hpp>
 #include <boost/core/lightweight_test.hpp>
-#include <vector>
-#include <string>
+#include <boost/config/std/vector.hpp>
+#include <boost/config/std/string.hpp>
 
 using namespace boost::system;
 

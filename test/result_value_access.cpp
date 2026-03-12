@@ -6,7 +6,7 @@
 #include <boost/core/lightweight_test.hpp>
 #include <boost/core/lightweight_test_trait.hpp>
 #include <boost/config.hpp>
-#include <system_error>
+#include <boost/config/std/system_error.hpp>
 
 using namespace boost::system;
 

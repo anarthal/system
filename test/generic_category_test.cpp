@@ -13,7 +13,7 @@
 
 #include <boost/system/error_code.hpp>
 #include <boost/core/lightweight_test.hpp>
-#include <cstring>
+#include <boost/config/std/cstring.hpp>
 
 //
 

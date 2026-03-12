@@ -13,11 +13,11 @@
 
 #include <boost/system/error_code.hpp>
 #include <boost/core/lightweight_test.hpp>
-#include <iostream>
-#include <sstream>
-#include <string>
-#include <cstring>
-#include <functional>
+#include <boost/config/std/iostream.hpp>
+#include <boost/config/std/sstream.hpp>
+#include <boost/config/std/string.hpp>
+#include <boost/config/std/cstring.hpp>
+#include <boost/config/std/functional.hpp>
 #include <boost/cerrno.hpp>
 
 //  Although using directives are not the best programming practice, testing

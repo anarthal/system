@@ -14,10 +14,10 @@
 #include <boost/system/error_code.hpp>
 #include <boost/core/lightweight_test.hpp>
 #include <boost/config.hpp>
-#include <system_error>
+#include <boost/config/std/system_error.hpp>
 #include <cerrno>
-#include <string>
-#include <cstdio>
+#include <boost/config/std/string.hpp>
+#include <boost/config/std/cstdio.hpp>
 
 static void test_generic_category()
 {

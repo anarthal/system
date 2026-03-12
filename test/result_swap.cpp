@@ -4,7 +4,7 @@
 
 #include <boost/system/result.hpp>
 #include <boost/core/lightweight_test.hpp>
-#include <iosfwd>
+#include <boost/config/std/iosfwd.hpp>
 #include <cerrno>
 
 using namespace boost::system;

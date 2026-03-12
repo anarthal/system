@@ -11,7 +11,7 @@
 #include <boost/system/error_category.hpp>
 #include <boost/core/lightweight_test.hpp>
 #include <boost/core/snprintf.hpp>
-#include <cstdio>
+#include <boost/config/std/cstdio.hpp>
 
 //
 

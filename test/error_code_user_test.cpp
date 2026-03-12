@@ -16,8 +16,8 @@
 
 #include <boost/system/error_code.hpp>
 #include <boost/cerrno.hpp>
-#include <string>
-#include <cstdio>
+#include <boost/config/std/string.hpp>
+#include <boost/config/std/cstdio.hpp>
 #include <boost/detail/lightweight_test.hpp>
 
 #ifdef BOOST_POSIX_API
@@ -47,7 +47,7 @@ boost::system::error_code my_mkdir( const std::string & path )
 
 //  Library 2: User function passes through errno from the C-runtime. 
 
-#include <cstdio>
+#include <boost/config/std/cstdio.hpp>
 
 boost::system::error_code my_remove( const std::string & path )
 {

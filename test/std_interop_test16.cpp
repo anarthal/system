@@ -5,7 +5,7 @@
 #include <boost/system/error_category.hpp>
 #include <boost/core/lightweight_test.hpp>
 #include <boost/core/snprintf.hpp>
-#include <system_error>
+#include <boost/config/std/system_error.hpp>
 
 // get_user_category
 
