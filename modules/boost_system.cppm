@@ -4,15 +4,18 @@
 
 module;
 
+#include <cstring> // strerror_r
 #include <boost/config.hpp>
 #include <boost/config/workaround.hpp>
 #include <boost/assert.hpp>
 #include <boost/throw_exception.hpp>
+#include <boost/system/detail/cerrno.hpp>
 #include <boost/config/disable_module_warnings.hpp>
 
 export module boost.system;
 
 import std;
+import boost.mp11;
 import boost.variant2;
 
 #define BOOST_SYSTEM_INTERFACE_UNIT

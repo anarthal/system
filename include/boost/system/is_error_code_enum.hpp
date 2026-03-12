@@ -18,7 +18,7 @@ namespace boost
 namespace system
 {
 
-class error_code;
+BOOST_SYSTEM_MODULE_EXPORT class error_code;
 
 BOOST_SYSTEM_MODULE_EXPORT template<class T> struct is_error_code_enum
 {

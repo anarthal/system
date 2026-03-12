@@ -26,9 +26,9 @@ namespace boost
 namespace system
 {
 
-class error_category;
-class error_code;
-class error_condition;
+BOOST_SYSTEM_MODULE_EXPORT class error_category;
+BOOST_SYSTEM_MODULE_EXPORT class error_code;
+BOOST_SYSTEM_MODULE_EXPORT class error_condition;
 
 BOOST_SYSTEM_MODULE_EXPORT std::size_t hash_value( error_code const & ec );
 
