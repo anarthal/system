@@ -10,6 +10,8 @@
 //
 //  See library home page at http://www.boost.org/libs/system
 
+#include <boost/system/detail/config.hpp>
+
 namespace boost
 {
 
@@ -18,7 +20,7 @@ namespace system
 
 class error_condition;
 
-template<class T> struct is_error_condition_enum
+BOOST_SYSTEM_MODULE_EXPORT template<class T> struct is_error_condition_enum
 {
     static const bool value = false;
 };

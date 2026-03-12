@@ -26,10 +26,10 @@
 #include <boost/cstdint.hpp>
 #include <boost/config.hpp>
 #include <boost/config/workaround.hpp>
-#include <ostream>
-#include <new>
-#include <cstdio>
-#include <system_error>
+#include <boost/config/std/ostream.hpp>
+#include <boost/config/std/new.hpp>
+#include <boost/config/std/cstdio.hpp>
+#include <boost/config/std/system_error.hpp>
 
 #if defined(BOOST_GCC) && BOOST_GCC >= 40600 && BOOST_GCC < 70000
 # pragma GCC diagnostic push
@@ -51,10 +51,10 @@ namespace system
 //  and error_code containing a pointer to an object of a type derived
 //  from error_category.
 
-bool operator==( const error_code & code, const error_condition & condition ) noexcept;
-std::size_t hash_value( error_code const & ec );
+BOOST_SYSTEM_MODULE_EXPORT bool operator==( const error_code & code, const error_condition & condition ) noexcept;
+BOOST_SYSTEM_MODULE_EXPORT std::size_t hash_value( error_code const & ec );
 
-class error_code
+BOOST_SYSTEM_MODULE_EXPORT class error_code
 {
 private:
 
@@ -84,7 +84,7 @@ private:
 
 private:
 
-    char const* category_name() const noexcept
+    inline char const* category_name() const noexcept
     {
         // return category().name();
 
@@ -120,7 +120,7 @@ public:
         d1_.cat_ = &cat;
     }
 
-    error_code( int val, const error_category & cat, source_location const * loc ) noexcept:
+    inline error_code( int val, const error_category & cat, source_location const * loc ) noexcept:
         d1_(), lc_flags_( ( loc? reinterpret_cast<boost::uintptr_t>( loc ): 2 ) | +detail::failed_impl( val, cat ) )
     {
         d1_.val_ = val;
@@ -136,7 +136,7 @@ public:
         *this = make_error_code( e );
     }
 
-    error_code( error_code const& ec, source_location const * loc ) noexcept:
+    inline error_code( error_code const& ec, source_location const * loc ) noexcept:
         d1_(), lc_flags_( 0 )
     {
         *this = ec;
@@ -147,7 +147,7 @@ public:
         }
     }
 
-    error_code( std::error_code const& ec ) noexcept:
+    inline error_code( std::error_code const& ec ) noexcept:
         d1_(), lc_flags_( 0 )
     {
 #ifndef BOOST_NO_RTTI
@@ -172,12 +172,12 @@ public:
         *this = error_code( val, cat );
     }
 
-    void assign( int val, const error_category & cat, source_location const * loc ) noexcept
+    inline void assign( int val, const error_category & cat, source_location const * loc ) noexcept
     {
         *this = error_code( val, cat, loc );
     }
 
-    void assign( error_code const& ec, source_location const * loc ) noexcept
+    inline void assign( error_code const& ec, source_location const * loc ) noexcept
     {
         *this = error_code( ec, loc );
     }
@@ -231,12 +231,12 @@ public:
     }
 
     // deprecated?
-    error_condition default_error_condition() const noexcept
+    inline error_condition default_error_condition() const noexcept
     {
         return category().default_error_condition( value() );
     }
 
-    std::string message() const
+    inline std::string message() const
     {
         if( lc_flags_ == 1 )
         {
@@ -253,7 +253,7 @@ public:
         }
     }
 
-    char const * message( char * buffer, std::size_t len ) const noexcept
+    inline char const * message( char * buffer, std::size_t len ) const noexcept
     {
         if( lc_flags_ == 1 )
         {
@@ -307,12 +307,12 @@ public:
         return failed();
     }
 
-    bool has_location() const noexcept
+    inline bool has_location() const noexcept
     {
         return lc_flags_ >= 4;
     }
 
-    source_location const & location() const noexcept
+    inline source_location const & location() const noexcept
     {
         BOOST_STATIC_CONSTEXPR source_location loc;
         return lc_flags_ >= 4? *reinterpret_cast<source_location const*>( lc_flags_ &~ static_cast<boost::uintptr_t>( 1 ) ): loc;
@@ -491,7 +491,7 @@ public:
 
     // conversions
 
-    operator std::error_code () const
+    inline operator std::error_code () const
     {
         if( lc_flags_ == 1 )
         {
@@ -516,7 +516,7 @@ public:
         }
     }
 
-    operator std::error_code ()
+    inline operator std::error_code ()
     {
         return const_cast<error_code const&>( *this );
     }
@@ -543,7 +543,7 @@ public:
 
 #endif
 
-    std::string to_string() const
+    inline std::string to_string() const
     {
         if( lc_flags_ == 1 )
         {
@@ -570,7 +570,7 @@ public:
         return os << ec.to_string().c_str();
     }
 
-    std::string what() const
+    inline std::string what() const
     {
         std::string r = message();
 

@@ -13,10 +13,19 @@
 //  This header is effectively empty for compiles on operating systems where
 //  it is not applicable.
 
+#if defined(BOOST_USE_MODULES) && !defined(BOOST_SYSTEM_INTERFACE_UNIT)
+
+#ifndef BOOST_IN_MODULE_PURVIEW
+import boost.system;
+#endif
+
+#else
+
 #include <boost/system/config.hpp>
 
 #ifdef BOOST_WINDOWS_API
 
+#include <boost/system/detail/config.hpp>
 #include <boost/system/error_code.hpp>
 #include <boost/winapi/error_codes.hpp>
 
@@ -33,7 +42,7 @@ namespace boost
 
     namespace windows_error
     {
-      enum windows_error_code
+      BOOST_SYSTEM_MODULE_EXPORT enum windows_error_code
       {
         success = 0,
         // These names and values are based on Windows winerror.h
@@ -115,5 +124,7 @@ namespace boost
 }  // namespace boost
 
 #endif  // BOOST_WINDOWS_API
+
+#endif // BOOST_USE_MODULES
 
 #endif  // BOOST_SYSTEM_WINDOWS_ERROR_HPP

@@ -41,7 +41,7 @@ struct generic_value_tag
 
 } // namespace detail
 
-class error_condition
+BOOST_SYSTEM_MODULE_EXPORT class error_condition
 {
 private:
 
@@ -50,7 +50,7 @@ private:
 
 private:
 
-    boost::ulong_long_type cat_id() const noexcept
+    inline boost::ulong_long_type cat_id() const noexcept
     {
         return cat_? cat_->id_: detail::generic_category_id;
     }
@@ -122,7 +122,7 @@ public:
         return cat_? *cat_: generic_category();
     }
 
-    std::string message() const
+    inline std::string message() const
     {
         if( cat_ )
         {
@@ -134,7 +134,7 @@ public:
         }
     }
 
-    char const * message( char * buffer, std::size_t len ) const noexcept
+    inline char const * message( char * buffer, std::size_t len ) const noexcept
     {
         if( cat_ )
         {
@@ -199,7 +199,7 @@ public:
         return !( lhs == rhs );
     }
 
-    operator std::error_condition () const
+    inline operator std::error_condition () const
     {
 // This condition must be the same as the one in error_category_impl.hpp
 #if defined(BOOST_SYSTEM_AVOID_STD_GENERIC_CATEGORY)
@@ -292,7 +292,7 @@ public:
         return !( lhs == rhs );
     }
 
-    std::string to_string() const
+    inline std::string to_string() const
     {
         std::string r( "cond:" );
 

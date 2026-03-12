@@ -10,6 +10,14 @@
 //
 //  See library home page at http://www.boost.org/libs/system
 
+#if defined(BOOST_USE_MODULES) && !defined(BOOST_SYSTEM_INTERFACE_UNIT)
+
+#ifndef BOOST_IN_MODULE_PURVIEW
+import boost.system;
+#endif
+
+#else
+
 #include <boost/system/detail/error_code.hpp>
 #include <boost/system/error_category.hpp>
 #include <boost/system/error_condition.hpp>
@@ -17,5 +25,7 @@
 #include <boost/system/generic_category.hpp>
 #include <boost/system/system_category.hpp>
 #include <boost/system/detail/throws.hpp>
+
+#endif // BOOST_USE_MODULES
 
 #endif // BOOST_SYSTEM_ERROR_CODE_HPP_INCLUDED

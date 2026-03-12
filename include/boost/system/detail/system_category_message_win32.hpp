@@ -15,7 +15,7 @@
 #include <boost/winapi/character_code_conversion.hpp>
 #include <boost/winapi/local_memory.hpp>
 #include <boost/config.hpp>
-#include <cstdio>
+#include <boost/config/std/cstdio.hpp>
 
 //
 

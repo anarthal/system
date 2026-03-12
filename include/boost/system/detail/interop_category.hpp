@@ -40,7 +40,7 @@ public:
     {
     }
 
-    const char * name() const noexcept BOOST_OVERRIDE
+    inline const char * name() const noexcept BOOST_OVERRIDE
     {
         return "std:unknown";
     }

@@ -12,6 +12,7 @@
 
 #include <boost/system/is_error_condition_enum.hpp>
 #include <boost/system/detail/cerrno.hpp>
+#include <boost/system/detail/config.hpp>
 
 namespace boost
 {
@@ -22,7 +23,7 @@ namespace system
 namespace errc
 {
 
-enum errc_t
+BOOST_SYSTEM_MODULE_EXPORT enum errc_t
 {
     success = 0,
     address_family_not_supported = EAFNOSUPPORT,

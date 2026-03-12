@@ -10,6 +10,14 @@
 //
 // See library home page at http://www.boost.org/libs/system
 
+#if defined(BOOST_USE_MODULES) && !defined(BOOST_SYSTEM_INTERFACE_UNIT)
+
+#ifndef BOOST_IN_MODULE_PURVIEW
+import boost.system;
+#endif
+
+#else
+
 #include <boost/system/detail/errc.hpp>
 #include <boost/system/detail/error_code.hpp>
 #include <boost/system/detail/error_condition.hpp>
@@ -31,19 +39,19 @@ namespace errc
 {
 
 // explicit conversion:
-BOOST_SYSTEM_CONSTEXPR inline error_code make_error_code( errc_t e ) noexcept
+BOOST_SYSTEM_MODULE_EXPORT BOOST_SYSTEM_CONSTEXPR inline error_code make_error_code( errc_t e ) noexcept
 {
     return error_code( e, generic_category() );
 }
 
 // explicit conversion:
-inline error_code make_error_code( errc_t e, boost::source_location const * loc ) noexcept
+BOOST_SYSTEM_MODULE_EXPORT inline error_code make_error_code( errc_t e, boost::source_location const * loc ) noexcept
 {
     return error_code( e, generic_category(), loc );
 }
 
 // implicit conversion:
-BOOST_SYSTEM_CONSTEXPR inline error_condition make_error_condition( errc_t e ) noexcept
+BOOST_SYSTEM_MODULE_EXPORT BOOST_SYSTEM_CONSTEXPR inline error_condition make_error_condition( errc_t e ) noexcept
 {
     return error_condition( e, generic_category() );
 }
@@ -53,5 +61,7 @@ BOOST_SYSTEM_CONSTEXPR inline error_condition make_error_condition( errc_t e ) n
 } // namespace system
 
 } // namespace boost
+
+#endif // BOOST_USE_MODULES
 
 #endif // #ifndef BOOST_SYSTEM_ERRC_HPP_INCLUDED

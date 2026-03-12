@@ -8,7 +8,7 @@
 //
 // See library home page at http://www.boost.org/libs/system
 
-#include <cstdio>
+#include <boost/config/std/cstdio.hpp>
 
 //
 

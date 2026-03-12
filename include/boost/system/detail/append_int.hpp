@@ -6,7 +6,7 @@
 // https://www.boost.org/LICENSE_1_0.txt)
 
 #include <boost/system/detail/snprintf.hpp>
-#include <string>
+#include <boost/config/std/string.hpp>
 
 //
 

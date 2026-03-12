@@ -40,7 +40,7 @@ public:
     {
     }
 
-    const char * name() const noexcept BOOST_OVERRIDE
+    inline const char * name() const noexcept BOOST_OVERRIDE
     {
         return "generic";
     }
@@ -86,7 +86,7 @@ template<class T> constexpr generic_error_category generic_cat_holder<T>::instan
 
 } // namespace detail
 
-constexpr error_category const & generic_category() noexcept
+BOOST_SYSTEM_MODULE_EXPORT constexpr error_category const & generic_category() noexcept
 {
     return detail::generic_cat_holder<void>::instance;
 }
@@ -94,10 +94,10 @@ constexpr error_category const & generic_category() noexcept
 #else // #if defined(BOOST_SYSTEM_HAS_CONSTEXPR)
 
 #if !defined(__SUNPRO_CC) // trailing __global is not supported
-inline error_category const & generic_category() noexcept BOOST_SYMBOL_VISIBLE;
+BOOST_SYSTEM_MODULE_EXPORT inline error_category const & generic_category() noexcept BOOST_SYMBOL_VISIBLE;
 #endif
 
-inline error_category const & generic_category() noexcept
+BOOST_SYSTEM_MODULE_EXPORT inline error_category const & generic_category() noexcept
 {
     static const detail::generic_error_category instance;
     return instance;

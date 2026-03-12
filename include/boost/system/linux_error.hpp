@@ -13,8 +13,17 @@
 //  This header is effectively empty for compiles on operating systems where
 //  it is not applicable.
 
+#if defined(BOOST_USE_MODULES) && !defined(BOOST_SYSTEM_INTERFACE_UNIT)
+
+#ifndef BOOST_IN_MODULE_PURVIEW
+import boost.system;
+#endif
+
+#else
+
 #if defined(linux) || defined(__linux) || defined(__linux__)
 
+#include <boost/system/detail/config.hpp>
 #include <boost/system/error_code.hpp>
 
 namespace boost
@@ -27,12 +36,12 @@ namespace boost
 
     //  User code should use the portable "posix" enums for POSIX errors; this
     //  allows such code to be portable to non-POSIX systems. For the non-POSIX
-    //  errno values that POSIX-based systems typically provide in addition to 
+    //  errno values that POSIX-based systems typically provide in addition to
     //  POSIX values, use the system specific enums below.
 
     namespace linux_error
     {
-      enum linux_errno
+      BOOST_SYSTEM_MODULE_EXPORT enum linux_errno
       {
         advertise_error = EADV,
         bad_exchange = EBADE,
@@ -103,8 +112,10 @@ namespace boost
     }
 
   }  // namespace system
-}  // namespace boost 
+}  // namespace boost
 
 #endif  // Linux
+
+#endif // BOOST_USE_MODULES
 
 #endif  // BOOST_SYSTEM_LINUX_ERROR_HPP

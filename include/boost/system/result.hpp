@@ -5,6 +5,15 @@
 // Distributed under the Boost Software License, Version 1.0.
 // https://www.boost.org/LICENSE_1_0.txt
 
+#if defined(BOOST_USE_MODULES) && !defined(BOOST_SYSTEM_INTERFACE_UNIT)
+
+#ifndef BOOST_IN_MODULE_PURVIEW
+import boost.system;
+#endif
+
+#else
+
+#include <boost/system/detail/config.hpp>
 #include <boost/system/errc.hpp>
 #include <boost/system/system_error.hpp>
 #include <boost/system/detail/error_code.hpp>
@@ -14,11 +23,11 @@
 #include <boost/assert/source_location.hpp>
 #include <boost/assert.hpp>
 #include <boost/config.hpp>
-#include <type_traits>
-#include <utility>
-#include <iosfwd>
-#include <system_error>
-#include <exception>
+#include <boost/config/std/type_traits.hpp>
+#include <boost/config/std/utility.hpp>
+#include <boost/config/std/iosfwd.hpp>
+#include <boost/config/std/system_error.hpp>
+#include <boost/config/std/exception.hpp>
 
 //
 
@@ -34,27 +43,27 @@ namespace system
 # pragma GCC diagnostic ignored "-Wattributes"
 #endif
 
-BOOST_NORETURN BOOST_NOINLINE inline void throw_exception_from_error( error_code const & e, boost::source_location const& loc )
+BOOST_SYSTEM_MODULE_EXPORT BOOST_NORETURN BOOST_NOINLINE inline void throw_exception_from_error( error_code const & e, boost::source_location const& loc )
 {
     boost::throw_with_location( system_error( e ), loc );
 }
 
-BOOST_NORETURN BOOST_NOINLINE inline void throw_exception_from_error( errc::errc_t const & e, boost::source_location const& loc )
+BOOST_SYSTEM_MODULE_EXPORT BOOST_NORETURN BOOST_NOINLINE inline void throw_exception_from_error( errc::errc_t const & e, boost::source_location const& loc )
 {
     boost::throw_with_location( system_error( make_error_code( e ) ), loc );
 }
 
-BOOST_NORETURN BOOST_NOINLINE inline void throw_exception_from_error( std::error_code const & e, boost::source_location const& loc )
+BOOST_SYSTEM_MODULE_EXPORT BOOST_NORETURN BOOST_NOINLINE inline void throw_exception_from_error( std::error_code const & e, boost::source_location const& loc )
 {
     boost::throw_with_location( std::system_error( e ), loc );
 }
 
-BOOST_NORETURN BOOST_NOINLINE inline void throw_exception_from_error( std::errc const & e, boost::source_location const& loc )
+BOOST_SYSTEM_MODULE_EXPORT BOOST_NORETURN BOOST_NOINLINE inline void throw_exception_from_error( std::errc const & e, boost::source_location const& loc )
 {
     boost::throw_with_location( std::system_error( make_error_code( e ) ), loc );
 }
 
-BOOST_NORETURN BOOST_NOINLINE inline void throw_exception_from_error( std::exception_ptr const & p, boost::source_location const& loc )
+BOOST_SYSTEM_MODULE_EXPORT BOOST_NORETURN BOOST_NOINLINE inline void throw_exception_from_error( std::exception_ptr const & p, boost::source_location const& loc )
 {
     if( p )
     {
@@ -72,11 +81,11 @@ BOOST_NORETURN BOOST_NOINLINE inline void throw_exception_from_error( std::excep
 
 // in_place_*
 
-using in_place_value_t = variant2::in_place_index_t<0>;
-BOOST_INLINE_CONSTEXPR in_place_value_t in_place_value{};
+BOOST_SYSTEM_MODULE_EXPORT using in_place_value_t = variant2::in_place_index_t<0>;
+BOOST_SYSTEM_MODULE_EXPORT BOOST_INLINE_CONSTEXPR in_place_value_t in_place_value{};
 
-using in_place_error_t = variant2::in_place_index_t<1>;
-BOOST_INLINE_CONSTEXPR in_place_error_t in_place_error{};
+BOOST_SYSTEM_MODULE_EXPORT using in_place_error_t = variant2::in_place_index_t<1>;
+BOOST_SYSTEM_MODULE_EXPORT BOOST_INLINE_CONSTEXPR in_place_error_t in_place_error{};
 
 namespace detail
 {
@@ -93,7 +102,7 @@ template<class A> struct is_constructible<bool const, A>: std::is_convertible<A,
 
 // result
 
-template<class T, class E = error_code> class result
+BOOST_SYSTEM_MODULE_EXPORT template<class T, class E = error_code> class result
 {
 private:
 
@@ -457,7 +466,7 @@ template<class T, class E> constexpr in_place_error_t result<T, E>::in_place_err
 
 #endif
 
-template<class Ch, class Tr, class T, class E> std::basic_ostream<Ch, Tr>& operator<<( std::basic_ostream<Ch, Tr>& os, result<T, E> const & r )
+BOOST_SYSTEM_MODULE_EXPORT template<class Ch, class Tr, class T, class E> std::basic_ostream<Ch, Tr>& operator<<( std::basic_ostream<Ch, Tr>& os, result<T, E> const & r )
 {
     if( r.has_value() )
     {
@@ -666,7 +675,7 @@ template<class E> constexpr in_place_error_t result<void, E>::in_place_error;
 
 #endif
 
-template<class Ch, class Tr, class E> std::basic_ostream<Ch, Tr>& operator<<( std::basic_ostream<Ch, Tr>& os, result<void, E> const & r )
+BOOST_SYSTEM_MODULE_EXPORT template<class Ch, class Tr, class E> std::basic_ostream<Ch, Tr>& operator<<( std::basic_ostream<Ch, Tr>& os, result<void, E> const & r )
 {
     if( r.has_value() )
     {
@@ -933,7 +942,7 @@ template<class T, class E> struct is_result< result<T, E> >: std::true_type {};
 
 // result | value
 
-template<class T, class E, class U,
+BOOST_SYSTEM_MODULE_EXPORT template<class T, class E, class U,
     class En = typename std::enable_if<detail::is_value_convertible_to<U, T>::value>::type
 >
 T operator|( result<T, E> const& r, U&& u )
@@ -948,7 +957,7 @@ T operator|( result<T, E> const& r, U&& u )
     }
 }
 
-template<class T, class E, class U,
+BOOST_SYSTEM_MODULE_EXPORT template<class T, class E, class U,
     class En = typename std::enable_if<detail::is_value_convertible_to<U, T>::value>::type
 >
 T operator|( result<T, E>&& r, U&& u )
@@ -965,7 +974,7 @@ T operator|( result<T, E>&& r, U&& u )
 
 // result | nullary-returning-value
 
-template<class T, class E, class F,
+BOOST_SYSTEM_MODULE_EXPORT template<class T, class E, class F,
     class U = decltype( std::declval<F>()() ),
     class En = typename std::enable_if<detail::is_value_convertible_to<U, T>::value>::type
 >
@@ -981,7 +990,7 @@ T operator|( result<T, E> const& r, F&& f )
     }
 }
 
-template<class T, class E, class F,
+BOOST_SYSTEM_MODULE_EXPORT template<class T, class E, class F,
     class U = decltype( std::declval<F>()() ),
     class En = typename std::enable_if<detail::is_value_convertible_to<U, T>::value>::type
 >
@@ -999,7 +1008,7 @@ T operator|( result<T, E>&& r, F&& f )
 
 // result | nullary-returning-result
 
-template<class T, class E, class F,
+BOOST_SYSTEM_MODULE_EXPORT template<class T, class E, class F,
     class U = decltype( std::declval<F>()() ),
     class En1 = typename std::enable_if<detail::is_result<U>::value>::type,
     class En2 = typename std::enable_if<detail::is_value_convertible_to<T, typename U::value_type>::value>::type
@@ -1016,7 +1025,7 @@ U operator|( result<T, E> const& r, F&& f )
     }
 }
 
-template<class T, class E, class F,
+BOOST_SYSTEM_MODULE_EXPORT template<class T, class E, class F,
     class U = decltype( std::declval<F>()() ),
     class En1 = typename std::enable_if<detail::is_result<U>::value>::type,
     class En2 = typename std::enable_if<detail::is_value_convertible_to<T, typename U::value_type>::value>::type
@@ -1033,7 +1042,7 @@ U operator|( result<T, E>&& r, F&& f )
     }
 }
 
-template<class E, class F,
+BOOST_SYSTEM_MODULE_EXPORT template<class E, class F,
     class U = decltype( std::declval<F>()() ),
     class En1 = typename std::enable_if<detail::is_result<U>::value>::type,
     class En2 = typename std::enable_if<std::is_void<typename U::value_type>::value>::type
@@ -1050,7 +1059,7 @@ U operator|( result<void, E> const& r, F&& f )
     }
 }
 
-template<class E, class F,
+BOOST_SYSTEM_MODULE_EXPORT template<class E, class F,
     class U = decltype( std::declval<F>()() ),
     class En1 = typename std::enable_if<detail::is_result<U>::value>::type,
     class En2 = typename std::enable_if<std::is_void<typename U::value_type>::value>::type
@@ -1071,7 +1080,7 @@ U operator|( result<void, E>&& r, F&& f )
 
 // result |= value
 
-template<class T, class E, class U,
+BOOST_SYSTEM_MODULE_EXPORT template<class T, class E, class U,
     class En = typename std::enable_if<detail::is_value_convertible_to<U, T>::value>::type
 >
 result<T, E>& operator|=( result<T, E>& r, U&& u )
@@ -1086,7 +1095,7 @@ result<T, E>& operator|=( result<T, E>& r, U&& u )
 
 // result |= nullary-returning-value
 
-template<class T, class E, class F,
+BOOST_SYSTEM_MODULE_EXPORT template<class T, class E, class F,
     class U = decltype( std::declval<F>()() ),
     class En = typename std::enable_if<detail::is_value_convertible_to<U, T>::value>::type
 >
@@ -1102,7 +1111,7 @@ result<T, E>& operator|=( result<T, E>& r, F&& f )
 
 // result |= nullary-returning-result
 
-template<class T, class E, class F,
+BOOST_SYSTEM_MODULE_EXPORT template<class T, class E, class F,
     class U = decltype( std::declval<F>()() ),
     class En1 = typename std::enable_if<detail::is_result<U>::value>::type,
     class En2 = typename std::enable_if<detail::is_value_convertible_to<typename U::value_type, T>::value>::type,
@@ -1122,7 +1131,7 @@ result<T, E>& operator|=( result<T, E>& r, F&& f )
 
 // result & unary-returning-value
 
-template<class T, class E, class F,
+BOOST_SYSTEM_MODULE_EXPORT template<class T, class E, class F,
     class U = decltype( std::declval<F>()( std::declval<T const&>() ) ),
     class En1 = typename std::enable_if<!detail::is_result<U>::value>::type,
     class En2 = typename std::enable_if<!std::is_void<U>::value>::type
@@ -1139,7 +1148,7 @@ result<U, E> operator&( result<T, E> const& r, F&& f )
     }
 }
 
-template<class T, class E, class F,
+BOOST_SYSTEM_MODULE_EXPORT template<class T, class E, class F,
     class U = decltype( std::declval<F>()( std::declval<T>() ) ),
     class En1 = typename std::enable_if<!detail::is_result<U>::value>::type,
     class En2 = typename std::enable_if<!std::is_void<U>::value>::type
@@ -1156,7 +1165,7 @@ result<U, E> operator&( result<T, E>&& r, F&& f )
     }
 }
 
-template<class T, class E, class F,
+BOOST_SYSTEM_MODULE_EXPORT template<class T, class E, class F,
     class U = decltype( std::declval<F>()( std::declval<T const&>() ) ),
     class En = typename std::enable_if<std::is_void<U>::value>::type
 >
@@ -1173,7 +1182,7 @@ result<U, E> operator&( result<T, E> const& r, F&& f )
     }
 }
 
-template<class T, class E, class F,
+BOOST_SYSTEM_MODULE_EXPORT template<class T, class E, class F,
     class U = decltype( std::declval<F>()( std::declval<T>() ) ),
     class En = typename std::enable_if<std::is_void<U>::value>::type
 >
@@ -1190,7 +1199,7 @@ result<U, E> operator&( result<T, E>&& r, F&& f )
     }
 }
 
-template<class E, class F,
+BOOST_SYSTEM_MODULE_EXPORT template<class E, class F,
     class U = decltype( std::declval<F>()() ),
     class En1 = typename std::enable_if<!detail::is_result<U>::value>::type,
     class En2 = typename std::enable_if<!std::is_void<U>::value>::type
@@ -1207,7 +1216,7 @@ result<U, E> operator&( result<void, E> const& r, F&& f )
     }
 }
 
-template<class E, class F,
+BOOST_SYSTEM_MODULE_EXPORT template<class E, class F,
     class U = decltype( std::declval<F>()() ),
     class En = typename std::enable_if<std::is_void<U>::value>::type
 >
@@ -1226,7 +1235,7 @@ result<U, E> operator&( result<void, E> const& r, F&& f )
 
 // result & unary-returning-result
 
-template<class T, class E, class F,
+BOOST_SYSTEM_MODULE_EXPORT template<class T, class E, class F,
     class U = decltype( std::declval<F>()( std::declval<T const&>() ) ),
     class En1 = typename std::enable_if<detail::is_result<U>::value>::type,
     class En2 = typename std::enable_if<std::is_convertible<E, typename U::error_type>::value>::type
@@ -1243,7 +1252,7 @@ U operator&( result<T, E> const& r, F&& f )
     }
 }
 
-template<class T, class E, class F,
+BOOST_SYSTEM_MODULE_EXPORT template<class T, class E, class F,
     class U = decltype( std::declval<F>()( std::declval<T>() ) ),
     class En1 = typename std::enable_if<detail::is_result<U>::value>::type,
     class En2 = typename std::enable_if<std::is_convertible<E, typename U::error_type>::value>::type
@@ -1260,7 +1269,7 @@ U operator&( result<T, E>&& r, F&& f )
     }
 }
 
-template<class E, class F,
+BOOST_SYSTEM_MODULE_EXPORT template<class E, class F,
     class U = decltype( std::declval<F>()() ),
     class En1 = typename std::enable_if<detail::is_result<U>::value>::type,
     class En2 = typename std::enable_if<std::is_convertible<E, typename U::error_type>::value>::type
@@ -1281,7 +1290,7 @@ U operator&( result<void, E> const& r, F&& f )
 
 // result &= unary-returning-value
 
-template<class T, class E, class F,
+BOOST_SYSTEM_MODULE_EXPORT template<class T, class E, class F,
     class U = decltype( std::declval<F>()( std::declval<T>() ) ),
     class En1 = typename std::enable_if<!detail::is_result<U>::value>::type,
     class En2 = typename std::enable_if<detail::is_value_convertible_to<U, T>::value>::type
@@ -1296,7 +1305,7 @@ result<T, E>& operator&=( result<T, E>& r, F&& f )
     return r;
 }
 
-template<class E, class F,
+BOOST_SYSTEM_MODULE_EXPORT template<class E, class F,
     class U = decltype( std::declval<F>()() ),
     class En = typename std::enable_if<!detail::is_result<U>::value>::type
 >
@@ -1312,7 +1321,7 @@ result<void, E>& operator&=( result<void, E>& r, F&& f )
 
 // result &= unary-returning-result
 
-template<class T, class E, class F,
+BOOST_SYSTEM_MODULE_EXPORT template<class T, class E, class F,
     class U = decltype( std::declval<F>()( std::declval<T>() ) ),
     class En1 = typename std::enable_if<detail::is_result<U>::value>::type,
     class En2 = typename std::enable_if<detail::is_value_convertible_to<typename U::value_type, T>::value>::type,
@@ -1328,7 +1337,7 @@ result<T, E>& operator&=( result<T, E>& r, F&& f )
     return r;
 }
 
-template<class E, class F,
+BOOST_SYSTEM_MODULE_EXPORT template<class E, class F,
     class U = decltype( std::declval<F>()() ),
     class En1 = typename std::enable_if<detail::is_result<U>::value>::type,
     class En2 = typename std::enable_if<std::is_void<typename U::value_type>::value>::type,
@@ -1346,5 +1355,7 @@ result<void, E>& operator&=( result<void, E>& r, F&& f )
 
 } // namespace system
 } // namespace boost
+
+#endif // BOOST_USE_MODULES
 
 #endif // #ifndef BOOST_SYSTEM_RESULT_HPP_INCLUDED

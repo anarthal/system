@@ -12,7 +12,7 @@
 
 #include <boost/system/detail/error_category.hpp>
 #include <boost/config.hpp>
-#include <system_error>
+#include <boost/config/std/system_error.hpp>
 
 //
 
@@ -35,7 +35,7 @@ private:
 
 public:
 
-    boost::system::error_category const & original_category() const noexcept
+    inline boost::system::error_category const & original_category() const noexcept
     {
         return *pc_;
     }
@@ -56,17 +56,17 @@ public:
 #endif
     }
 
-    const char * name() const noexcept BOOST_OVERRIDE
+    inline const char * name() const noexcept BOOST_OVERRIDE
     {
         return pc_->name();
     }
 
-    std::string message( int ev ) const BOOST_OVERRIDE
+    inline std::string message( int ev ) const BOOST_OVERRIDE
     {
         return pc_->message( ev );
     }
 
-    std::error_condition default_error_condition( int ev ) const noexcept BOOST_OVERRIDE
+    inline std::error_condition default_error_condition( int ev ) const noexcept BOOST_OVERRIDE
     {
         return pc_->default_error_condition( ev );
     }

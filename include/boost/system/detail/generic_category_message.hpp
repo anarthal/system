@@ -11,8 +11,8 @@
 // See library home page at http://www.boost.org/libs/system
 
 #include <boost/config.hpp>
-#include <string>
-#include <cstring>
+#include <boost/config/std/string.hpp>
+#include <boost/config/std/cstring.hpp>
 
 namespace boost
 {

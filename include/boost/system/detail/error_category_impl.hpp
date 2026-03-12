@@ -16,8 +16,8 @@
 #include <boost/system/detail/snprintf.hpp>
 #include <boost/system/detail/config.hpp>
 #include <boost/config.hpp>
-#include <string>
-#include <cstring>
+#include <boost/config/std/string.hpp>
+#include <boost/config/std/cstring.hpp>
 
 namespace boost
 {
@@ -77,7 +77,7 @@ inline char const * error_category::message( int ev, char * buffer, std::size_t 
 
 #include <boost/system/detail/std_category_impl.hpp>
 #include <boost/system/detail/mutex.hpp>
-#include <new>
+#include <boost/config/std/new.hpp>
 
 namespace boost
 {

@@ -10,6 +10,8 @@
 //
 //  See library home page at http://www.boost.org/libs/system
 
+#include <boost/system/detail/config.hpp>
+
 namespace boost
 {
 
@@ -49,7 +51,7 @@ inline system::error_code* throws()
 
 } // namespace detail
 
-inline system::error_code& throws()
+BOOST_SYSTEM_MODULE_EXPORT inline system::error_code& throws()
 {
     return *detail::throws();
 }

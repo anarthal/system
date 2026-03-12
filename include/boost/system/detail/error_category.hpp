@@ -14,11 +14,11 @@
 #include <boost/cstdint.hpp>
 #include <boost/config.hpp>
 #include <boost/config/workaround.hpp>
-#include <string>
-#include <functional>
-#include <cstddef>
-#include <system_error>
-#include <atomic>
+#include <boost/config/std/string.hpp>
+#include <boost/config/std/functional.hpp>
+#include <boost/config/std/cstddef.hpp>
+#include <boost/config/std/system_error.hpp>
+#include <boost/config/std/atomic.hpp>
 
 namespace boost
 {
@@ -30,7 +30,7 @@ class error_category;
 class error_code;
 class error_condition;
 
-std::size_t hash_value( error_code const & ec );
+BOOST_SYSTEM_MODULE_EXPORT std::size_t hash_value( error_code const & ec );
 
 namespace detail
 {
@@ -51,7 +51,7 @@ class std_category;
 #pragma warning(disable: 4351) //  new behavior: elements of array will be default initialized
 #endif
 
-class BOOST_SYMBOL_VISIBLE error_category
+BOOST_SYSTEM_MODULE_EXPORT class BOOST_SYMBOL_VISIBLE error_category
 {
 private:
 
@@ -103,7 +103,7 @@ public:
     virtual std::string message( int ev ) const = 0;
     virtual char const * message( int ev, char * buffer, std::size_t len ) const noexcept;
 
-    virtual bool failed( int ev ) const noexcept
+    inline virtual bool failed( int ev ) const noexcept
     {
         return ev != 0;
     }

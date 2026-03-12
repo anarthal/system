@@ -6,13 +6,25 @@ cmake_minimum_required(VERSION 3.8...3.20)
 
 project(boost_system VERSION "${BOOST_SUPERPROJECT_VERSION}" LANGUAGES CXX)
 
-add_library(boost_system INTERFACE)
+if(BOOST_USE_MODULES)
+  add_library(boost_system STATIC)
+  target_sources(boost_system PUBLIC FILE_SET CXX_MODULES BASE_DIRS modules FILES modules/boost_system.cppm)
+  set(__scope PUBLIC)
+  target_compile_features(boost_system PUBLIC cxx_std_23)
+  set_target_properties(boost_system PROPERTIES CXX_MODULE_STD 1)
+  target_compile_definitions(boost_system PUBLIC BOOST_USE_MODULES)
+else()
+  add_library(boost_system INTERFACE)
+  target_compile_features(boost_system INTERFACE cxx_std_11)
+  set(__scope INTERFACE)
+endif()
+
 add_library(Boost::system ALIAS boost_system)
 
-target_include_directories(boost_system INTERFACE include)
+target_include_directories(boost_system ${__scope} include)
 
 target_link_libraries(boost_system
-  INTERFACE
+  ${__scope}
     Boost::assert
     Boost::config
     Boost::throw_exception

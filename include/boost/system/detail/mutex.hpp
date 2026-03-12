@@ -45,7 +45,7 @@ struct mutex
 // SRWLOCK is not available when targeting Windows XP
 #if BOOST_USE_WINAPI_VERSION >= BOOST_WINAPI_VERSION_WIN6
 
-#include <shared_mutex>
+#include <boost/config/std/shared_mutex.hpp>
 
 #if BOOST_MSSTL_VERSION >= 142 || _HAS_SHARED_MUTEX
 # define BOOST_SYSTEM_HAS_MSSTL_SHARED_MUTEX
@@ -72,7 +72,7 @@ typedef std::shared_mutex mutex;
 
 #else // defined(BOOST_SYSTEM_HAS_MSSTL_SHARED_MUTEX)
 
-#include <mutex>
+#include <boost/config/std/mutex.hpp>
 
 namespace boost
 {

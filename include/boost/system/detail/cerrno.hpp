@@ -5,6 +5,11 @@
 
 //  See library home page at http://www.boost.org/libs/system
 
+// Make the header safe to include from libraries supporting modules
+#if defined(BOOST_IN_MODULE_PURVIEW) && !defined(BOOST_SYSTEM_DETAIL_CERRNO_HPP_INCLUDED)
+#  error "Please #include <boost/system/detail/cerrno.hpp> in your module global fragment"
+#endif
+
 #ifndef BOOST_SYSTEM_DETAIL_CERRNO_HPP_INCLUDED
 #define BOOST_SYSTEM_DETAIL_CERRNO_HPP_INCLUDED
 
