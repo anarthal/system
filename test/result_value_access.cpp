@@ -139,7 +139,8 @@ int main()
 
         BOOST_TEST_THROWS( r.value(), system_error );
 
-        BOOST_TEST_EQ( r.operator->(), static_cast<int*>(0) );
+        BOOST_TEST_THROWS( *r, system_error );
+        BOOST_TEST_THROWS( r.operator->(), system_error );
     }
 
     {
@@ -155,7 +156,8 @@ int main()
 
         BOOST_TEST_THROWS( r.value(), system_error );
 
-        BOOST_TEST_EQ( r.operator->(), static_cast<int*>(0) );
+        BOOST_TEST_THROWS( *r, system_error );
+        BOOST_TEST_THROWS( r.operator->(), system_error );
     }
 
     {
@@ -169,7 +171,8 @@ int main()
 
         BOOST_TEST_THROWS( result<int>( ec ).value(), system_error );
 
-        BOOST_TEST_EQ( result<int>( ec ).operator->(), static_cast<int*>(0) );
+        BOOST_TEST_THROWS( *result<int>( ec ), system_error );
+        BOOST_TEST_THROWS( result<int>( ec ).operator->(), system_error );
     }
 
     {
@@ -185,7 +188,8 @@ int main()
 
         BOOST_TEST_THROWS( r.value(), std::system_error );
 
-        BOOST_TEST_EQ( r.operator->(), static_cast<int*>(0) );
+        BOOST_TEST_THROWS( *r, std::system_error );
+        BOOST_TEST_THROWS( r.operator->(), std::system_error );
     }
 
     {
@@ -199,7 +203,8 @@ int main()
 
         BOOST_TEST_THROWS( r.value(), system_error );
 
-        BOOST_TEST_EQ( r.operator->(), static_cast<int*>(0) );
+        BOOST_TEST_THROWS( *r, system_error );
+        BOOST_TEST_THROWS( r.operator->(), system_error );
     }
 
     {
@@ -213,7 +218,8 @@ int main()
 
         BOOST_TEST_THROWS( r.value(), std::system_error );
 
-        BOOST_TEST_EQ( r.operator->(), static_cast<int*>(0) );
+        BOOST_TEST_THROWS( *r, std::system_error );
+        BOOST_TEST_THROWS( r.operator->(), std::system_error );
     }
 
     {
@@ -228,9 +234,9 @@ int main()
 #if defined(BOOST_CLANG_VERSION) && BOOST_CLANG_VERSION < 30600
 #else
         BOOST_TEST_THROWS( r.value(), E2 );
+        BOOST_TEST_THROWS( *r, E2 );
+        BOOST_TEST_THROWS( r.operator->(), E2 );
 #endif
-
-        BOOST_TEST_EQ( r.operator->(), static_cast<int*>(0) );
     }
 
     {
@@ -244,7 +250,8 @@ int main()
 
         BOOST_TEST_THROWS( r.value(), std::bad_exception );
 
-        BOOST_TEST_EQ( r.operator->(), static_cast<int*>(0) );
+        BOOST_TEST_THROWS( *r, std::bad_exception );
+        BOOST_TEST_THROWS( r.operator->(), std::bad_exception );
     }
 
     {
@@ -304,7 +311,8 @@ int main()
 
         BOOST_TEST_THROWS( r.value(), E );
 
-        BOOST_TEST_EQ( r.operator->(), static_cast<X*>(0) );
+        BOOST_TEST_THROWS( *r, E );
+        BOOST_TEST_THROWS( r.operator->(), E );
     }
 
     {
@@ -320,7 +328,8 @@ int main()
 
         BOOST_TEST_THROWS( r.value(), E );
 
-        BOOST_TEST_EQ( r.operator->(), static_cast<X*>(0) );
+        BOOST_TEST_THROWS( *r, E );
+        BOOST_TEST_THROWS( r.operator->(), E );
     }
 
     {
@@ -334,7 +343,8 @@ int main()
 
         BOOST_TEST_THROWS( (result<X, Y>( ec ).value()), E );
 
-        BOOST_TEST_EQ( (result<X, Y>( ec ).operator->()), static_cast<X*>(0) );
+        BOOST_TEST_THROWS( *(result<X, Y>( ec )), E );
+        BOOST_TEST_THROWS( (result<X, Y>( ec )).operator->(), E );
     }
 
     //
@@ -350,6 +360,9 @@ int main()
 
         BOOST_TEST_NO_THROW( r.value() );
 
+        BOOST_TEST_NO_THROW( *r );
+        BOOST_TEST_NO_THROW( r.operator->() );
+
         BOOST_TEST( r.operator->() != 0 );
     }
 
@@ -364,6 +377,9 @@ int main()
 
         BOOST_TEST_NO_THROW( r.value() );
 
+        BOOST_TEST_NO_THROW( *r );
+        BOOST_TEST_NO_THROW( r.operator->() );
+
         BOOST_TEST( r.operator->() != 0 );
     }
 
@@ -375,6 +391,9 @@ int main()
         BOOST_TEST_NOT( !result<void>() );
 
         BOOST_TEST_NO_THROW( result<void>().value() );
+
+        BOOST_TEST_NO_THROW( *result<void>() );
+        BOOST_TEST_NO_THROW( result<void>().operator->() );
 
         BOOST_TEST( result<void>().operator->() != 0 );
     }
@@ -392,7 +411,8 @@ int main()
 
         BOOST_TEST_THROWS( r.value(), system_error );
 
-        BOOST_TEST_EQ( r.operator->(), static_cast<void*>(0) );
+        BOOST_TEST_THROWS( *r, system_error );
+        BOOST_TEST_THROWS( r.operator->(), system_error );
     }
 
     {
@@ -408,7 +428,8 @@ int main()
 
         BOOST_TEST_THROWS( r.value(), system_error );
 
-        BOOST_TEST_EQ( r.operator->(), static_cast<void*>(0) );
+        BOOST_TEST_THROWS( *r, system_error );
+        BOOST_TEST_THROWS( r.operator->(), system_error );
     }
 
     {
@@ -422,7 +443,8 @@ int main()
 
         BOOST_TEST_THROWS( result<void>( ec ).value(), system_error );
 
-        BOOST_TEST_EQ( result<void>( ec ).operator->(), static_cast<void*>(0) );
+        BOOST_TEST_THROWS( *result<void>( ec ), system_error );
+        BOOST_TEST_THROWS( result<void>( ec ).operator->(), system_error );
     }
 
     {
@@ -438,7 +460,8 @@ int main()
 
         BOOST_TEST_THROWS( r.value(), std::system_error );
 
-        BOOST_TEST_EQ( r.operator->(), static_cast<void*>(0) );
+        BOOST_TEST_THROWS( *r, std::system_error );
+        BOOST_TEST_THROWS( r.operator->(), std::system_error );
     }
 
     {
@@ -452,7 +475,8 @@ int main()
 
         BOOST_TEST_THROWS( r.value(), system_error );
 
-        BOOST_TEST_EQ( r.operator->(), static_cast<void*>(0) );
+        BOOST_TEST_THROWS( *r, system_error );
+        BOOST_TEST_THROWS( r.operator->(), system_error );
     }
 
     {
@@ -466,7 +490,8 @@ int main()
 
         BOOST_TEST_THROWS( r.value(), std::system_error );
 
-        BOOST_TEST_EQ( r.operator->(), static_cast<void*>(0) );
+        BOOST_TEST_THROWS( *r, std::system_error );
+        BOOST_TEST_THROWS( r.operator->(), std::system_error );
     }
 
     {
@@ -481,9 +506,9 @@ int main()
 #if defined(BOOST_CLANG_VERSION) && BOOST_CLANG_VERSION < 30600
 #else
         BOOST_TEST_THROWS( r.value(), E2 );
+        BOOST_TEST_THROWS( *r, E2 );
+        BOOST_TEST_THROWS( r.operator->(), E2 );
 #endif
-
-        BOOST_TEST_EQ( r.operator->(), static_cast<void*>(0) );
     }
 
     {
@@ -497,7 +522,8 @@ int main()
 
         BOOST_TEST_THROWS( r.value(), std::bad_exception );
 
-        BOOST_TEST_EQ( r.operator->(), static_cast<void*>(0) );
+        BOOST_TEST_THROWS( *r, std::bad_exception );
+        BOOST_TEST_THROWS( r.operator->(), std::bad_exception );
     }
 
     //
@@ -564,7 +590,8 @@ int main()
 
         BOOST_TEST_THROWS( r.value(), system_error );
 
-        BOOST_TEST_EQ( r.operator->(), static_cast<int*>(0) );
+        BOOST_TEST_THROWS( *r, system_error );
+        BOOST_TEST_THROWS( r.operator->(), system_error );
     }
 
     {
@@ -580,7 +607,8 @@ int main()
 
         BOOST_TEST_THROWS( r.value(), system_error );
 
-        BOOST_TEST_EQ( r.operator->(), static_cast<int*>(0) );
+        BOOST_TEST_THROWS( *r, system_error );
+        BOOST_TEST_THROWS( r.operator->(), system_error );
     }
 
     {
@@ -594,7 +622,8 @@ int main()
 
         BOOST_TEST_THROWS( result<int&>( ec ).value(), system_error );
 
-        BOOST_TEST_EQ( result<int&>( ec ).operator->(), static_cast<int*>(0) );
+        BOOST_TEST_THROWS( *result<int&>( ec ), system_error );
+        BOOST_TEST_THROWS( result<int&>( ec ).operator->(), system_error );
     }
 
     {
@@ -610,7 +639,8 @@ int main()
 
         BOOST_TEST_THROWS( r.value(), std::system_error );
 
-        BOOST_TEST_EQ( r.operator->(), static_cast<int*>(0) );
+        BOOST_TEST_THROWS( *r, std::system_error );
+        BOOST_TEST_THROWS( r.operator->(), std::system_error );
     }
 
     {
@@ -624,7 +654,8 @@ int main()
 
         BOOST_TEST_THROWS( r.value(), system_error );
 
-        BOOST_TEST_EQ( r.operator->(), static_cast<int*>(0) );
+        BOOST_TEST_THROWS( *r, system_error );
+        BOOST_TEST_THROWS( r.operator->(), system_error );
     }
 
     {
@@ -638,7 +669,8 @@ int main()
 
         BOOST_TEST_THROWS( r.value(), std::system_error );
 
-        BOOST_TEST_EQ( r.operator->(), static_cast<int*>(0) );
+        BOOST_TEST_THROWS( *r, std::system_error );
+        BOOST_TEST_THROWS( r.operator->(), std::system_error );
     }
 
     {
@@ -653,9 +685,9 @@ int main()
 #if defined(BOOST_CLANG_VERSION) && BOOST_CLANG_VERSION < 30600
 #else
         BOOST_TEST_THROWS( r.value(), E2 );
+        BOOST_TEST_THROWS( *r, E2 );
+        BOOST_TEST_THROWS( r.operator->(), E2 );
 #endif
-
-        BOOST_TEST_EQ( r.operator->(), static_cast<int*>(0) );
     }
 
     {
@@ -669,7 +701,8 @@ int main()
 
         BOOST_TEST_THROWS( r.value(), std::bad_exception );
 
-        BOOST_TEST_EQ( r.operator->(), static_cast<int*>(0) );
+        BOOST_TEST_THROWS( *r, std::bad_exception );
+        BOOST_TEST_THROWS( r.operator->(), std::bad_exception );
     }
 
     //
