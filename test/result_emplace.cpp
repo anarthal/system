@@ -5,6 +5,7 @@
 #include <boost/system/result.hpp>
 #include <boost/core/lightweight_test.hpp>
 #include <cerrno>
+#include <boost/assert/source_location.hpp>
 
 using namespace boost::system;
 

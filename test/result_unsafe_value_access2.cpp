@@ -2,6 +2,15 @@
 // Distributed under the Boost Software License, Version 1.0.
 // https://www.boost.org/LICENSE_1_0.txt
 
+#ifdef BOOST_USE_MODULES
+
+#include <boost/config/pragma_message.hpp>
+
+BOOST_PRAGMA_MESSAGE("Skipping test, BOOST_USE_MODULES doesn't allow for assertion checking")
+int main() {}
+
+#else
+
 #define BOOST_ENABLE_ASSERT_HANDLER
 
 #include <boost/system/result.hpp>
@@ -137,3 +146,5 @@ int main()
 
     return boost::report_errors();
 }
+
+#endif

@@ -5,7 +5,7 @@
 #include <boost/system/detail/is_aggregate.hpp>
 #include <boost/core/lightweight_test_trait.hpp>
 #include <boost/config/pragma_message.hpp>
-#include <string>
+#include <boost/config/std/string.hpp>
 
 struct X1
 {

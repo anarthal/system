@@ -6,7 +6,7 @@
 // https://www.boost.org/LICENSE_1_0.txt
 
 #include <boost/config.hpp>
-#include <type_traits>
+#include <boost/config/std/type_traits.hpp>
 
 #if defined(__has_builtin)
 # if __has_builtin(__is_aggregate)

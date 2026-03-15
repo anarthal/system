@@ -1070,6 +1070,7 @@ T operator|( result<T, E>&& r, F&& f )
     }
 }
 
+BOOST_SYSTEM_MODULE_EXPORT
 template<class T, class E, class F,
     class U = decltype( std::declval<F>()() ),
     class En = typename std::enable_if<

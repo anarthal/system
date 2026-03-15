@@ -17,6 +17,7 @@ export module boost.system;
 import std;
 import boost.mp11;
 import boost.variant2;
+import boost.compat;
 
 #define BOOST_SYSTEM_INTERFACE_UNIT
 #define BOOST_IN_MODULE_PURVIEW

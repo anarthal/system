@@ -5,7 +5,7 @@
 #include <boost/system/unwrap_and_invoke.hpp>
 #include <boost/system/result.hpp>
 #include <boost/core/lightweight_test_trait.hpp>
-#include <memory>
+#include <boost/config/std/memory.hpp>
 
 using namespace boost::system;
 

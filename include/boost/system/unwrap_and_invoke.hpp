@@ -5,13 +5,21 @@
 // Distributed under the Boost Software License, Version 1.0.
 // https://www.boost.org/LICENSE_1_0.txt
 
+#if defined(BOOST_USE_MODULES) && !defined(BOOST_SYSTEM_INTERFACE_UNIT)
+
+#ifndef BOOST_IN_MODULE_PURVIEW
+import boost.system;
+#endif
+
+#else
+
 #include <boost/system/result.hpp>
 #include <boost/system/detail/is_aggregate.hpp>
 #include <boost/compat/type_traits.hpp>
 #include <boost/mp11/algorithm.hpp>
 #include <boost/mp11/utility.hpp>
-#include <type_traits>
-#include <utility>
+#include <boost/config/std/type_traits.hpp>
+#include <boost/config/std/utility.hpp>
 
 namespace boost
 {
@@ -64,6 +72,7 @@ template<class R, class T, class E> int invoke_test( R& r, result<T, E> const& r
 
 } // namespace detail
 
+BOOST_SYSTEM_MODULE_EXPORT
 template<class F, class... A,
     class R = decltype( compat::invoke( std::declval<F>(), detail::invoke_unwrap( std::declval<A>() )... ) ),
     class E = detail::get_error_type<compat::remove_cvref_t<A>...>
@@ -111,6 +120,7 @@ public:
 
 } // namespace detail
 
+BOOST_SYSTEM_MODULE_EXPORT
 template<class T, class... A>
 auto unwrap_and_construct( A&&... a )
 -> decltype( unwrap_and_invoke( detail::construct<T>(), std::forward<A>(a)... ) )
@@ -120,5 +130,7 @@ auto unwrap_and_construct( A&&... a )
 
 } // namespace system
 } // namespace boost
+
+#endif // BOOST_USE_MODULES
 
 #endif // #ifndef BOOST_SYSTEM_UNWRAP_AND_INVOKE_HPP_INCLUDED

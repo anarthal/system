@@ -6,6 +6,7 @@
 #include <boost/core/lightweight_test.hpp>
 #include <boost/config/std/vector.hpp>
 #include <boost/config/std/string.hpp>
+#include <boost/assert/source_location.hpp>
 
 using namespace boost::system;
 
